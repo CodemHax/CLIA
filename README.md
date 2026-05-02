@@ -1,6 +1,6 @@
 # 🤖 CLIA - Command Line Intelligent Assistant
 
-A powerful and intuitive command-line AI assistant that brings multiple state-of-the-art AI models to your terminal. Built with Python and powered by Together AI, CLIA offers seamless interaction with cutting-edge language models through an elegant CLI interface.
+A powerful and intuitive command-line AI assistant that brings multiple state-of-the-art AI models to your terminal. Built with Python and powered by Groq, CLIA offers seamless interaction with cutting-edge language models through an elegant CLI interface.
 
 ## ✨ Key Features
 
@@ -32,7 +32,7 @@ A powerful and intuitive command-line AI assistant that brings multiple state-of
 
 ### Prerequisites
 - **Python 3.7+**
-- **Together AI API key** ([Get yours free here](https://api.together.xyz/))
+- **Groq API key** ([Get yours free here](https://console.groq.com/keys))
 
 ### Installation
 
@@ -81,12 +81,12 @@ python ai.py --list-models
 
 | # | Model Name | Specialization | Best For |
 |---|------------|---------------|----------|
-| 1 | **DeepSeek R1 Distill** | Advanced reasoning & problem-solving | Complex analysis, mathematics, coding |
-| 2 | **DeepSeek R1** | Latest reasoning capabilities | Advanced problem solving, research |
-| 3 | **Llama 3.3** | General-purpose conversation | Versatile tasks, creative writing |
-| 4 | **AFM 4.5B** | Fast, efficient responses | Quick queries, simple tasks |
-| 5 | **EXAONE 3.5 32B** | Advanced language understanding | Natural conversation, explanations |
-| 6 | **EXAONE Deep 32B** | Deep learning capabilities | Research, complex reasoning tasks |
+| 1 | **Llama 3.3 70B** | General-purpose conversation | Versatile tasks, creative writing |
+| 2 | **Llama 3.1 8B** | Fast, efficient responses | Quick queries, simple tasks |
+| 3 | **DeepSeek R1 Distill Llama 70B** | Advanced reasoning & problem-solving | Complex analysis, mathematics, coding |
+| 4 | **Gemma 2 9B** | Compact yet capable | Everyday tasks, quick answers |
+| 5 | **Mixtral 8x7B** | Mixture-of-experts architecture | Diverse tasks, multilingual support |
+| 6 | **Llama Guard 4 12B** | Safety-focused responses | Content moderation, safe conversations |
 
 ## 🎛️ Interactive Commands
 
@@ -163,7 +163,7 @@ Options:
 
 ### AI-Powered Code Generation
 ```bash
-[DeepSeek R1 Distill]: create
+[Llama 3.3 70B]: create
 Describe the file you want to create: Create a REST API for user management with FastAPI
 🤖 AI is generating file content...
 Generation time: 2.35s
@@ -175,14 +175,14 @@ Save to file? (y/n): y
 
 ### File Operations Workflow
 ```bash
-[DeepSeek R1 Distill]: write hello.py
+[Llama 3.3 70B]: write hello.py
 Enter content for hello.py. End with 'EOF' on a new line.
 print("Hello, CLIA!")
 print("AI-powered development made easy!")
 EOF
 File saved to workspace/hello.py
 
-[DeepSeek R1 Distill]: run hello.py
+[Llama 3.3 70B]: run hello.py
 
 Output:
 Hello, CLIA!
@@ -192,7 +192,7 @@ AI-powered development made easy!
 ### Quick Problem Solving
 ```bash
 python ai.py -p "Optimize this Python code for better performance: [code snippet]"
-Using DeepSeek R1 Distill
+Using Llama 3.3 70B
 Thinking...
 Response time: 1.24s
 Here are several optimizations for your code...
@@ -208,19 +208,19 @@ Here are several optimizations for your code...
 
 ### Session Analytics
 ```bash
-[DeepSeek R1 Distill]: stats
+[Llama 3.3 70B]: stats
 
 📊 Session Statistics:
 ==============================
 Session Duration: 0:25:18
 Total Messages: 42
-Current Model: DeepSeek R1 Distill
+Current Model: Llama 3.3 70B
 Conversation Length: 84 turns
 
 📈 Model Usage:
-  • DeepSeek R1 Distill: 28 messages
-  • Llama 3.3: 10 messages
-  • AFM 4.5B: 4 messages
+  • Llama 3.3 70B: 28 messages
+  • DeepSeek R1 Distill Llama 70B: 10 messages
+  • Llama 3.1 8B: 4 messages
 ```
 
 ## 📜 License
@@ -236,14 +236,14 @@ This project is open source and available under the **MIT License**. Feel free t
 # Reset your API key
 python ai.py
 [Model]: reset-key
-Enter your Together AI API key: [paste-key-here]
+Enter your Groq API key: [paste-key-here]
 ```
 
 **Model Not Responding**
 - Verify internet connection stability
-- Check API key validity at https://api.together.xyz/
+- Check API key validity at https://console.groq.com/keys
 - Try switching models: `switch [1-6]`
-- Check Together AI service status
+- Check Groq service status
 
 **File Operations Failing**
 - Ensure Python has write permissions in project directory

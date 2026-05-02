@@ -17,14 +17,14 @@ class CLIA:
         os.makedirs(self.workspace, exist_ok=True)
 
         self.conversation = []
-        self.current_model = "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
+        self.current_model = "llama-3.3-70b-versatile"
         self.models = [
-            ("DeepSeek R1 Distill", "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"),
-            ("DeepSeek R1 ", "deepseek-ai/DeepSeek-R1-0528"),
-            ("Llama 3.3", "meta-llama/Llama-3.3-70B-Instruct-Turbo-Free"),
-            ("AFM 4.5B", "arcee-ai/AFM-4.5B-Preview"),
-            ("EXAONE 3.5 32B", "lgai/exaone-3-5-32b-instruct"),
-            ("EXAONE Deep 32B", "lgai/exaone-deep-32b")
+            ("Llama 3.3 70B", "llama-3.3-70b-versatile"),
+            ("Llama 3.1 8B", "llama-3.1-8b-instant"),
+            ("DeepSeek R1 Distill Llama 70B", "deepseek-r1-distill-llama-70b"),
+            ("Gemma 2 9B", "gemma2-9b-it"),
+            ("Mixtral 8x7B", "mixtral-8x7b-32768"),
+            ("Llama Guard 4 12B", "meta-llama/llama-guard-4-12b")
         ]
         self.session_start = datetime.now()
         self.message_count = 0
@@ -80,7 +80,7 @@ class CLIA:
     def load_api_key(self):
         try:
             load_dotenv(self.env_file)
-            self.api_key = os.getenv('TOGETHER_API_KEY')
+            self.api_key = os.getenv('GROQ_API_KEY')
             if self.api_key:
                 print("API key loaded from .env file")
                 return True
@@ -92,11 +92,11 @@ class CLIA:
         if not self.api_key:
             print("\nAPI Key Required")
             print("=" * 40)
-            print("Get your free API key from: https://api.together.xyz/")
+            print("Get your free API key from: https://console.groq.com/keys")
             print("=" * 40)
 
             while True:
-                self.api_key = input("\nEnter your Together AI API key: ").strip()
+                self.api_key = input("\nEnter your Groq API key: ").strip()
                 if self.api_key:
                     print("API key entered successfully")
 
@@ -113,21 +113,21 @@ class CLIA:
             if not os.path.exists(self.env_file):
                 with open(self.env_file, 'w') as f:
                     f.write("# CLIA environment variables\n")
-            set_key(self.env_file, 'TOGETHER_API_KEY', self.api_key)
+            set_key(self.env_file, 'GROQ_API_KEY', self.api_key)
             print("API key saved to .env file")
         except Exception as e:
             print(f"Could not save API key: {e}")
 
     def reset_api_key(self):
         try:
-            if 'TOGETHER_API_KEY' in os.environ:
-                del os.environ['TOGETHER_API_KEY']
+            if 'GROQ_API_KEY' in os.environ:
+                del os.environ['GROQ_API_KEY']
             if os.path.exists(self.env_file):
                 with open(self.env_file, 'r') as f:
                     lines = f.readlines()
                 with open(self.env_file, 'w') as f:
                     for line in lines:
-                        if not line.startswith('TOGETHER_API_KEY='):
+                        if not line.startswith('GROQ_API_KEY='):
                             f.write(line)
             self.api_key = None
             print("API key reset")
@@ -173,7 +173,7 @@ class CLIA:
             start_time = time.time()
 
             response = requests.post(
-                "https://api.together.xyz/v1/chat/completions",
+                "https://api.groq.com/openai/v1/chat/completions",
                 headers={
                     "Authorization": f"Bearer {self.api_key}",
                     "Content-Type": "application/json"
@@ -320,7 +320,7 @@ Please generate the complete, working file content:"""
             start_time = time.time()
 
             response = requests.post(
-                "https://api.together.xyz/v1/chat/completions",
+                "https://api.groq.com/openai/v1/chat/completions",
                 headers={
                     "Authorization": f"Bearer {self.api_key}",
                     "Content-Type": "application/json"
